@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h2>JavaScript Class Inheritance with Static Methods</h2>
+<p id="details"></p>
+<p id="static"></p>
+
+<script>
+  // Parent class
+  class Student {
+    constructor(name, year) {
+      this.name = name;
+      this.year = year;
+    }
+
+    // Instance method
+    description() {
+      return `My name is ${this.name}, born in ${this.year}.`;
+    }
+
+    // Static method
+    static schoolName() {
+      return "Codingal Academy";
+    }
+  }
+
+  // Child class inheriting Student
+  class Graduate extends Student {
+    constructor(name, year, degree) {
+      super(name, year); // call parent constructor
+      this.degree = degree;
+    }
+
+    // Child-specific method
+    showDetails() {
+      return `${this.description()} I graduated with a ${this.degree}.`;
+    }
+  }
+
+  // Create object from subclass
+  const grad1 = new Graduate("Carol", 2010, "Computer Science");
+
+  // Display instance method output
+  document.getElementById("details").innerHTML = grad1.showDetails();
+
+  // Display static method output (called on class, not object)
+  document.getElementById("static").innerHTML = 
+    "School: " + Graduate.schoolName();
+</script>
+</body>
+</html>
